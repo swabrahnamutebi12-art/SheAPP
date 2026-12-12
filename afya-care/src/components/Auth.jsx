@@ -26,7 +26,7 @@ export default function Auth({ onDone }) {
   return (
     <div className="app">
       <header className="top">
-        <p className="brand">Afya Care</p>
+        <p className="brand">SheAPP</p>
         <h1>{isNew ? 'Create your account' : 'Welcome back'}</h1>
         <p className="sub">{isNew ? 'Keep your health notes safe and in sync' : 'Log in to continue'}</p>
       </header>

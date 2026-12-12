@@ -17,7 +17,6 @@ export default function SkinScan() {
         <h3>See a clinician soon if the skin problem</h3>
         <p>spreads fast, is very painful, blisters, oozes pus, comes with fever or trouble breathing, swelling of the face or lips, or follows a new medicine.</p>
       </div>
-      <div className="disc">Photo analysis is planned for stage 3 and needs a trained model on a server. This screen cannot identify diseases yet.</div>
-    </section>
+<div className="disc">Photo analysis is coming soon. For now, you can take a photo of a skin problem to show to a clinician or pharmacist. This screen cannot identify skin conditions.</div>    </section>
   )
 }
