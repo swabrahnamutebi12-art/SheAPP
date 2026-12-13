@@ -1,8 +1,8 @@
-# Afya Care
+# SheAPP
 
 A health companion app: symptom checker, skin photo capture, medicine reminders, women's cycle tracker (calendar, mood, discharge check) and emergency contacts for Uganda.
 
-> **Disclaimer:** Afya Care gives general information only. It does not diagnose or treat. Always see a qualified clinician. In an emergency call 999 or 112.
+> **Disclaimer:**  gives SheAPP general information only. It does not diagnose or treat. Always see a qualified doctor. In an emergency call 999 or 112.
 
 ## Run
 ```bash
