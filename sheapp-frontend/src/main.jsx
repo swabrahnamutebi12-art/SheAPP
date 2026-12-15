@@ -15,3 +15,8 @@ class Boundary extends React.Component {
 }
 
 createRoot(document.getElementById('root')).render(<Boundary><App /></Boundary>)
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {})
+  })
+}

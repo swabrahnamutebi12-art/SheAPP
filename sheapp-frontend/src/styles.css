@@ -115,3 +115,26 @@ nav button[data-t=sos][aria-selected=true]{background:linear-gradient(135deg,#d9
 .quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
 .qbtn{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ff2d87,#8b3dff);color:#fff;border:0;border-radius:16px;padding:14px;font:700 15px Figtree,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(139,61,255,.3)}
 .qbtn.b{background:linear-gradient(135deg,#0d9488,#3b82f6)}
+/* ---- Logo and splash ---- */
+.logo{display:flex;align-items:center;gap:10px;font-size:38px;font-weight:800;letter-spacing:-.5px;line-height:1;margin:0 0 8px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.25)}
+.logo span{font-weight:500}
+.logo b{font-weight:800;background:linear-gradient(90deg,#ffc2e0,#ffffff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo svg{background:rgba(255,255,255,.2);border-radius:16px;padding:8px;box-sizing:content-box}
+.logo.big{font-size:56px;flex-direction:column;gap:14px}
+.logo.big svg{border-radius:26px;padding:16px}
+.splash{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:#fff;z-index:50;background:linear-gradient(160deg,#0d9488 0%,#3b82f6 55%,#8b3dff 100%)}
+.splash-in{display:flex;flex-direction:column;align-items:center;animation:rise .8s ease both}
+.splash-tag{opacity:.9;margin:6px 0 28px;font-size:16px;letter-spacing:.04em}
+.dots{display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#fff;opacity:.4;animation:pulse 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@keyframes pulse{50%{opacity:1;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.splash-in,.dots i{animation:none}}
+/* ---- fill the whole screen ---- */
+html,body,#root{min-height:100%}
+.app{min-height:100vh;min-height:100dvh}
+@media (max-width:520px){
+  body{background:var(--bg)}
+  .app{box-shadow:none}
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { login, register } from '../api.js'
+import Logo from './Logo.jsx'
 
 export default function Auth({ onDone }) {
   const [mode, setMode] = useState('login')
@@ -26,8 +27,8 @@ export default function Auth({ onDone }) {
   return (
     <div className="app">
       <header className="top">
-        <p className="brand">SheAPP</p>
-        <h1>{isNew ? 'Create your account' : 'Welcome back'}</h1>
+        <Logo />
+        <h1>{isNew ? 'Create your account' : 'Hey there!'}</h1>
         <p className="sub">{isNew ? 'Keep your health notes safe and in sync' : 'Log in to continue'}</p>
       </header>
       <main>

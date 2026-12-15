@@ -22,7 +22,11 @@ async function raw(path, opts = {}, token) {
   try {
     res = await fetch(BASE + path, { ...opts, headers })
   } catch {
-    throw new Error('Cannot reach the server. Check your connection.')
+    const e = new Error(navigator.onLine
+      ? 'Cannot reach the server. Please try again in a moment.'
+      : 'You are offline. Connect to the internet and try again.')
+    e.offline = true
+    throw e
   }
   const data = res.status === 204 ? null : await res.json().catch(() => null)
   return { res, data }
@@ -36,11 +40,19 @@ export async function api(path, { method = 'GET', body } = {}) {
     if (r.res.ok) {
       tokens.save(r.data.access)
       ;({ res, data } = await raw(path, opts, tokens.access()))
-    } else {
+    } else if (r.res.status === 401) {
       tokens.clear()
+    } else {
+      const e = new Error('The server had a problem. Please try again.')
+      e.status = 503
+      throw e
     }
   }
-  if (!res.ok) throw new Error(message(data))
+  if (!res.ok) {
+    const e = new Error(message(data))
+    e.status = res.status
+    throw e
+  }
   return data
 }
 

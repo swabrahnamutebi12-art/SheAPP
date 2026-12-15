@@ -37,7 +37,6 @@ export default function Home({ name, setName, go }) {
   const [cycle] = useLocalState('cycle', null)
   const [draft, setDraft] = useState('')
   const [nm, setNm] = useState('')
-
   const today = new Date().toDateString()
   const h = new Date().getHours()
   const count = water.date === today ? water.count : 0
@@ -84,7 +83,7 @@ export default function Home({ name, setName, go }) {
         <h2>How is your day going?</h2>
         <Chips options={MOODS.map(x => [x, x])} selected={m ? [m] : []} onToggle={k => setMood({ date: today, v: k })} />
         {!m && <p className="mute">Pick one to get ideas that fit how you feel and the time of day.</p>}
-        {m && <h3 style={{ marginTop: 16 }}>Ideas for you</h3>}
+               {m && <h3 style={{ marginTop: 16 }}>Ideas for you</h3>}
         {m && ideas.map(([t, d, target]) => (
           <div className="idea" key={t}>
             <span><b>{t}</b><br /><span className="mute">{d}</span></span>
